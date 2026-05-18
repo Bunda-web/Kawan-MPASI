@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawan MPASI - Teman Perjalanan Rasa si Kecil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FAF6F0;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .progress-bar-transition {
+            transition: width 1s ease-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-orange-100/50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 font-bold text-xl">👶</div>
+                <div>
+                    <h1 class="font-bold text-lg text-rose-500 leading-tight">Kawan MPASI</h1>
+                    <p class="text-xs text-slate-500">Teman Perjalanan Rasa si Kecil</p>
+                </div>
+            </div>
+            <span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-medium">Edu-Guide 6-12 Bulan</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-12 flex-grow">
+        
+        <!-- Hero Section: Warm Welcome -->
+        <section class="bg-gradient-to-br from-rose-100 via-orange-50 to-amber-100 rounded-3xl p-6 md:p-10 shadow-sm border border-orange-100/30 text-center md:text-left md:flex items-center justify-between gap-8">
+            <div class="space-y-4 md:max-w-lg">
+                <span class="inline-block bg-white/80 text-rose-500 text-xs font-semibold px-3 py-1 rounded-full border border-rose-200">Surat Cinta untuk Bunda Hebat 💌</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 leading-snug">
+                    Bunda, Menyusui adalah Keajaiban. Kini, Mari Sambut Petualangan Rasa Baru!
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    ASI Bunda tetaplah emas berharga yang melindunginya. Namun, seiring si Kecil tumbuh aktif mulai usia <span class="font-bold text-amber-600">6 bulan</span>, ia membutuhkan bantuan ekstra dari MPASI untuk mengejar kebutuhan tubuhnya yang pesat. Yuk, persiapkan dengan gembira dan penuh ilmu!
+                </p>
+                <div class="pt-2">
+                    <a href="#nutrient-gap" class="inline-block bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm px-6 py-3 rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5">
+                        Mulai Belajar Gizi 👇
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block w-72 h-72 relative">
+                <!-- SVG Illustration of Mother and Baby -->
+                <svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="90" fill="#FFF" opacity="0.6"/>
+                    <path d="M70,110 C70,80 130,80 130,110 C130,140 70,140 70,110 Z" fill="#FCE7F3" />
+                    <!-- Smiling face center -->
+                    <circle cx="90" cy="95" r="10" fill="#FBCFE8"/>
+                    <circle cx="110" cy="95" r="10" fill="#FBCFE8"/>
+                    <!-- Cute details -->
+                    <path d="M85,95 Q90,100 95,95" stroke="#DB2777" stroke-width="2" fill="none"/>
+                    <path d="M105,95 Q110,100 115,95" stroke="#DB2777" stroke-width="2" fill="none"/>
+                    <path d="M95,115 Q100,122 105,115" stroke="#DB2777" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 1: Interactive Nutrient Gap -->
+        <section id="nutrient-gap" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-orange-50/50 space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-3xl">🧩</span>
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800">Menyingkap "Celah Gizi" Usia 6-12 Bulan</h3>
+                <p class="text-xs md:text-sm text-slate-500">
+                    Tubuh mungilnya bertumbuh begitu cepat. Klik tombol zat gizi di bawah ini untuk melihat bagian mana yang masih bisa dipenuhi ASI dan mana yang harus dipasok dari MPASI!
+                </p>
+            </div>
+
+            <!-- Tab Selector -->
+            <div class="flex flex-wrap justify-center gap-2 md:gap-3">
+                <button onclick="switchNutrient('iron')" id="btn-iron" class="nutrient-tab bg-rose-500 text-white text-xs md:text-sm px-4 py-2.5 rounded-xl font-semibold transition-all">
+                    🩸 Zat Besi (Kritis!)
+                </button>
+                <button onclick="switchNutrient('zinc')" id="btn-zinc" class="nutrient-tab bg-slate-100 hover:bg-amber-100 text-slate-700 text-xs md:text-sm px-4 py-2.5 rounded-xl font-semibold transition-all">
+                    🌱 Seng (Zinc)
+                </button>
+                <button onclick="switchNutrient('energy')" id="btn-energy" class="nutrient-tab bg-slate-100 hover:bg-amber-100 text-slate-700 text-xs md:text-sm px-4 py-2.5 rounded-xl font-semibold transition-all">
+                    ⚡ Energi
+                </button>
+                <button onclick="switchNutrient('protein')" id="btn-protein" class="nutrient-tab bg-slate-100 hover:bg-amber-100 text-slate-700 text-xs md:text-sm px-4 py-2.5 rounded-xl font-semibold transition-all">
+                    🥩 Protein
+                </button>
+            </div>
+
+            <!-- Nutrient Card Visualizer -->
+            <div id="nutrient-card" class="bg-gradient-to-r from-orange-50/50 to-amber-50/50 rounded-2xl p-6 border border-orange-100/30 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Visual Chart -->
+                <div class="md:col-span-5 space-y-4">
+                    <h4 class="font-bold text-lg text-slate-800" id="nut-title">Zat Besi (Iron)</h4>
+                    <p class="text-xs text-slate-500" id="nut-subtitle">Membantu pembentukan sel darah merah & perkembangan sel otak.</p>
+                    
+                    <!-- Progress ASI -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-rose-500 font-semibold">Disediakan oleh ASI</span>
+                            <span class="font-bold" id="asi-pct">5%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                            <div id="bar-asi" class="bg-rose-500 h-full progress-bar-transition" style="width: 5%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Progress MPASI -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-amber-500 font-semibold">Celah yang Harus Dipenuhi MPASI</span>
+                            <span class="font-bold" id="mpasi-pct">95%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                            <div id="bar-mpasi" class="bg-amber-500 h-full progress-bar-transition" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educator Explanation -->
+                <div class="md:col-span-7 bg-white rounded-xl p-5 border border-orange-100/50 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">💡</span>
+                        <span class="text-xs font-bold text-amber-600 tracking-wider uppercase">Fakta & Solusi Cerdas</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed" id="nut-desc">
+                        Cadangan zat besi bawaan lahir bayi habis pada usia 6 bulan. ASI hanya menyediakan sekitar 0.2 mg/hari dari kebutuhan harian bayi sebesar 11 mg/hari. Ada jurang kebutuhan yang sangat lebar!
+                    </p>
+                    <div class="p-3 bg-rose-50/80 rounded-lg text-xs text-rose-700 font-semibold border border-rose-100" id="nut-source-tip">
+                        🍖 Solusi Terbaik: Berikan daging merah giling, hati ayam, kuning telur, atau bubur fortifikasi khusus bayi sejak hari pertama MPASI.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Ready or Not Interactive Checklist -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-orange-50/50 space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-3xl">🎯</span>
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800">Cek Kesiapan si Kecil: Apakah Sudah Siap Makan?</h3>
+                <p class="text-xs md:text-sm text-slate-500">
+                    Bukan hanya karena usianya sudah genap 6 bulan, amati juga tanda-tanda perkembangan motorik penting ini sebelum memulai suapan pertama!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Checklist Items -->
+                <div onclick="toggleCheck('chk1')" class="check-card cursor-pointer border border-slate-100 hover:border-orange-200 bg-slate-50/30 hover:bg-orange-50/20 rounded-xl p-4 flex items-start gap-3 transition-all">
+                    <input type="checkbox" id="chk1" class="mt-1 accent-rose-500 h-4 w-4 rounded" pointer-events="none">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">Duduk Tegak Tanpa Dibantu</h4>
+                        <p class="text-xs text-slate-500">Bayi mampu menegakkan kepala dan duduk dengan penyangga minimal agar tidak tersedak.</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCheck('chk2')" class="check-card cursor-pointer border border-slate-100 hover:border-orange-200 bg-slate-50/30 hover:bg-orange-50/20 rounded-xl p-4 flex items-start gap-3 transition-all">
+                    <input type="checkbox" id="chk2" class="mt-1 accent-rose-500 h-4 w-4 rounded" pointer-events="none">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">Refleks Melet-melet Mulai Berkurang</h4>
+                        <p class="text-xs text-slate-500">Refleks ekstrusi lidah berkurang, sehingga bayi tidak otomatis mendorong keluar sendok/makanan padat.</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCheck('chk3')" class="check-card cursor-pointer border border-slate-100 hover:border-orange-200 bg-slate-50/30 hover:bg-orange-50/20 rounded-xl p-4 flex items-start gap-3 transition-all">
+                    <input type="checkbox" id="chk3" class="mt-1 accent-rose-500 h-4 w-4 rounded" pointer-events="none">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">Tertarik dengan Makanan</h4>
+                        <p class="text-xs text-slate-500">Melihat makanan Anda dengan penuh minat, membuka mulut saat sendok didekatkan, atau mencoba meraih piring Anda.</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCheck('chk4')" class="check-card cursor-pointer border border-slate-100 hover:border-orange-200 bg-slate-50/30 hover:bg-orange-50/20 rounded-xl p-4 flex items-start gap-3 transition-all">
+                    <input type="checkbox" id="chk4" class="mt-1 accent-rose-500 h-4 w-4 rounded" pointer-events="none">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">Kemampuan Mengunyah dan Menelan</h4>
+                        <p class="text-xs text-slate-500">Mampu menahan makanan di mulut tanpa langsung melepehnya keluar dan bisa menelan dengan baik.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Result Message -->
+            <div id="check-result" class="bg-rose-50/50 border border-rose-100/50 rounded-xl p-4 text-center text-xs text-rose-700 font-semibold hidden">
+                Hore! Jika semua kotak di atas sudah dicentang, ini pertanda biologis dan motorik si Kecil sudah matang untuk mencicipi indahnya petualangan MPASI pertamanya! 🎉
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive First Meal Plate Builder -->
+        <section class="bg-gradient-to-r from-rose-50/30 to-orange-50/30 rounded-3xl p-6 md:p-8 border border-rose-100/20 space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-3xl">🍽️</span>
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800">Piring MPASI Pertama si Kecil</h3>
+                <p class="text-xs md:text-sm text-slate-500">
+                    Mari bantu si Kecil mengisi "Celah Nutrisi"-nya! Klik berbagai jenis bahan makanan bergizi tinggi di bawah ini untuk melihat dampaknya bagi pemenuhan kebutuhan gizinya!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Food Selector Grid -->
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400">Pilih Bahan Makanan yang Ingin Dimasukkan:</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <!-- Food 1 -->
+                        <button onclick="toggleFood('hati')" id="food-hati" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🍗</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Hati Ayam</h5>
+                                <p class="text-[10px] text-slate-400">Zat Besi Tinggi</p>
+                            </div>
+                        </button>
+                        <!-- Food 2 -->
+                        <button onclick="toggleFood('daging')" id="food-daging" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🥩</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Daging Sapi</h5>
+                                <p class="text-[10px] text-slate-400">Zat Besi & Seng</p>
+                            </div>
+                        </button>
+                        <!-- Food 3 (Fish Options) -->
+                        <button onclick="toggleFood('ikan')" id="food-ikan" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🐟</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Ikan Bergizi</h5>
+                                <p class="text-[10px] text-slate-400">Salmon, Gindara, Patin, Gabus</p>
+                            </div>
+                        </button>
+                        <!-- Food 4 -->
+                        <button onclick="toggleFood('telur')" id="food-telur" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🥚</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Kuning Telur</h5>
+                                <p class="text-[10px] text-slate-400">Lemak & Protein</p>
+                            </div>
+                        </button>
+                        <!-- Food 5 (Tempe Lokal) -->
+                        <button onclick="toggleFood('tempe')" id="food-tempe" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🧆</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Tempe</h5>
+                                <p class="text-[10px] text-slate-400">Protein & Zat Besi Nabati</p>
+                            </div>
+                        </button>
+                        <!-- Food 6 (Tahu Sutera) -->
+                        <button onclick="toggleFood('tahu')" id="food-tahu" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🧈</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Tahu</h5>
+                                <p class="text-[10px] text-slate-400">Kalsium & Serat Halus</p>
+                            </div>
+                        </button>
+                        <!-- Food 7 -->
+                        <button onclick="toggleFood('bayam')" id="food-bayam" class="food-btn border border-slate-200 bg-white p-3 rounded-xl flex items-center gap-2 hover:border-rose-400 transition-all text-left">
+                            <span class="text-lg">🥬</span>
+                            <div>
+                                <h5 class="font-bold text-xs text-slate-700">Bayam</h5>
+                                <p class="text-[10px] text-slate-400">Serat & Vitamin</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Plate & Metres -->
+                <div class="md:col-span-6 bg-white rounded-2xl p-5 border border-orange-100/50 space-y-4">
+                    <h4 class="font-bold text-sm text-slate-700 text-center">Bahan di Mangkuk si Kecil:</h4>
+                    
+                    <!-- Display Bowl -->
+                    <div class="h-16 flex items-center justify-center gap-2 bg-slate-50 rounded-xl border border-dashed border-slate-200 p-2" id="selected-bowl">
+                        <span class="text-xs text-slate-400">Mangkuk masih kosong, ayo klik bahan makanan di samping!</span>
+                    </div>
+
+                    <!-- Impact Meters -->
+                    <div class="space-y-3 pt-2">
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-600 font-semibold">Tingkat Zat Besi Mangkuk</span>
+                                <span class="font-bold text-rose-500" id="plate-iron-val">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                <div id="plate-iron" class="bg-rose-500 h-full progress-bar-transition" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-600 font-semibold">Tingkat Seng (Zinc) Mangkuk</span>
+                                <span class="font-bold text-blue-500" id="plate-zinc-val">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                <div id="plate-zinc" class="bg-blue-500 h-full progress-bar-transition" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Educator Advice inside builder -->
+                    <p class="text-[11px] text-slate-500 leading-relaxed text-center" id="plate-feedback">
+                        Pilihlah protein hewani berkualitas tinggi sejak hari pertama untuk membantu perkembangan sel otak bayi dengan sangat optimal!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Myth vs Fact Accordion -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-orange-50/50 space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-3xl">🕊️</span>
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800">Mitos vs Fakta Seputar MPASI</h3>
+                <p class="text-xs md:text-sm text-slate-500">
+                    Mari kita bersihkan kekhawatiran Bunda dari info-info simpang siur yang sering terdengar di grup obrolan.
+                </p>
+            </div>
+
+            <!-- Accordion Items -->
+            <div class="space-y-3">
+                <!-- Item 1 -->
+                <div class="border border-slate-100 rounded-xl overflow-hidden transition-all">
+                    <button onclick="toggleAccordion(1)" class="w-full text-left bg-slate-50/50 p-4 font-bold text-sm text-slate-800 flex justify-between items-center hover:bg-slate-50">
+                        <span>❌ Mitos: "MPASI pertama harus buah pisang lumat atau sayuran halus."</span>
+                        <span id="acc-icon-1" class="text-rose-500 text-lg">+</span>
+                    </button>
+                    <div id="acc-content-1" class="hidden p-4 bg-white text-xs md:text-sm text-slate-600 border-t border-slate-50 leading-relaxed space-y-2">
+                        <p class="font-bold text-green-600">✅ Fakta Sebenarnya:</p>
+                        <p>Menu pertama tidak harus buah atau sayur. Justru, buah memiliki kadar zat besi dan seng yang sangat rendah. Berdasarkan panduan medis terbaru, menu lengkap mengandung protein hewani (daging, hati, telur) sangat direkomendasikan sejak awal untuk mencegah kesenjangan zat besi yang kritis.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="border border-slate-100 rounded-xl overflow-hidden transition-all">
+                    <button onclick="toggleAccordion(2)" class="w-full text-left bg-slate-50/50 p-4 font-bold text-sm text-slate-800 flex justify-between items-center hover:bg-slate-50">
+                        <span>❌ Mitos: "Kandungan gizi ASI otomatis hilang total saat bayi berusia 6 bulan."</span>
+                        <span id="acc-icon-2" class="text-rose-500 text-lg">+</span>
+                    </button>
+                    <div id="acc-content-2" class="hidden p-4 bg-white text-xs md:text-sm text-slate-600 border-t border-slate-50 leading-relaxed space-y-2">
+                        <p class="font-bold text-green-600">✅ Fakta Sebenarnya:</p>
+                        <p>ASI tidak berubah menjadi air kosong biasa! ASI masih mampu mencukupi sekitar 60-70% kebutuhan energi dan protein bayi, sekitar 70-80% kebutuhan kalsium, serta <span class="font-bold text-rose-500">sekitar 70% kebutuhan Vitamin A</span> hingga usia 1 tahun. ASI juga terus memberikan sistem kekebalan tubuh (antibodi) esensial yang tidak dimiliki oleh makanan buatan mana pun.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Scientific References / Footnotes -->
+        <section class="bg-slate-100/60 rounded-3xl p-6 border border-slate-200/50 space-y-4">
+            <h4 class="font-bold text-xs text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                <span>📚</span> Sumber Referensi Ilmiah Terakreditasi
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-500">
+                <div class="space-y-1">
+                    <span class="font-semibold text-slate-700">1. WHO Complementary Feeding Guide:</span>
+                    <p class="leading-relaxed">Grafik resmi transisi energi dan nutrisi yang melandasi pentingnya porsi MPASI.</p>
+                    <a href="https://www.who.int/publications/i/item/9241546190" target="_blank" class="text-rose-500 hover:underline">Link Sumber Utama WHO →</a>
+                </div>
+                <div class="space-y-1">
+                    <span class="font-semibold text-slate-700">2. The Journal of Nutrition (Krebs, N. F., et al.):</span>
+                    <p class="leading-relaxed">Studi klinis terkini mengenai kepunahan cadangan zat besi alami bayi pada usia laktasi 6 bulan.</p>
+                    <a href="https://academic.oup.com/jn/article/133/9/2984S/4688137" target="_blank" class="text-rose-500 hover:underline">Link Sumber Jurnal Krebs →</a>
+                </div>
+                <div class="space-y-1">
+                    <span class="font-semibold text-slate-700">3. American Journal of Clinical Nutrition (AJCN):</span>
+                    <p class="leading-relaxed">Pengukuran penurunan konsentrasi kalsium, besi, dan seng secara berkala pada ASI setelah 4 bulan.</p>
+                    <a href="https://academic.oup.com/ajcn/article/33/1/22/4692484" target="_blank" class="text-rose-500 hover:underline">Link Jurnal AJCN →</a>
+                </div>
+                <div class="space-y-1">
+                    <span class="font-semibold text-slate-700">4. American Academy of Pediatrics (AAP) Statement:</span>
+                    <p class="leading-relaxed">Pernyataan resmi klinis pentingnya MPASI kaya mikronutrisi untuk kesehatan otak bayi.</p>
+                    <a href="https://publications.aap.org/pediatrics/article/129/3/e827/31785/Breastfeeding-and-the-Use-of-Human-Milk" target="_blank" class="text-rose-500 hover:underline">Link Kebijakan AAP →</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6 mt-12 border-t border-slate-700 text-center text-xs">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-white">Dibuat dengan cinta untuk seluruh Bunda Hebat di Dunia. ❤️</p>
+            <p>Informasi dalam aplikasi ini disusun berdasarkan bukti klinis terkini demi menyederhanakan petualangan gizi buah hati Anda.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions Logic -->
+    <script>
+        // Data for Nutrient Tabs
+        const nutrientData = {
+            iron: {
+                title: "Zat Besi (Iron)",
+                subtitle: "Kunci utama untuk pembentukan sel darah merah & mencegah anemia besi.",
+                asiPct: "5%",
+                mpasiPct: "95%",
+                asiVal: 5,
+                mpasiVal: 95,
+                desc: "Cadangan besi bayi bawaan kandungan akan habis di usia 6 bulan. ASI hanya menyediakan sekitar 0.2 mg/hari dari total kebutuhan bayi yang melonjak drastis hingga 11 mg/hari.",
+                tip: "🍖 Solusi Terbaik: Berikan daging sapi cincang, hati ayam, kuning telur, atau bubur fortifikasi sebagai menu utama MPASI pertamanya."
+            },
+            zinc: {
+                title: "Seng (Zinc)",
+                subtitle: "Pendorong kekebalan tubuh alami & penunjang pertumbuhan tinggi badan linear.",
+                asiPct: "12%",
+                mpasiPct: "88%",
+                asiVal: 12,
+                mpasiVal: 88,
+                desc: "Zat Seng sangat berperan besar dalam melatih sistem imunnya yang baru berkembang. Memasuki usia 6 bulan, konsentrasi seng dalam ASI turun drastis hingga tersisa sedikit.",
+                tip: "🐟 Solusi Terbaik: Padukan daging ayam giling halus, olahan ikan, tahu lembut, atau tempe halus ke dalam MPASI harian si Kecil."
+            },
+            energy: {
+                title: "Energi (Kalori)",
+                subtitle: "Bahan bakar utama untuk si Kecil yang mulai merangkak, duduk, dan aktif mengeksplorasi.",
+                asiPct: "65%",
+                mpasiPct: "35%",
+                asiVal: 65,
+                mpasiVal: 35,
+                desc: "Energi dari ASI masih mampu menopang sebagian besar tubuhnya, namun si Kecil membutuhkan pasokan energi tambahan sebanyak 200 hingga 300 kkal dari porsi makanan pendampingnya.",
+                tip: "🥑 Solusi Terbaik: Tambahkan lemak sehat seperti minyak kelapa, mentega tawar (Unsalted Butter), santan matang, atau alpukat lumat untuk kalori ekstra."
+            },
+            protein: {
+                title: "Protein Makro",
+                subtitle: "Batu bata pembangun otot, organ tubuh, serta kecerdasan otak si mungil.",
+                asiPct: "70%",
+                mpasiPct: "30%",
+                asiVal: 70,
+                mpasiVal: 30,
+                desc: "Protein pembangun struktur sel bayi sebagian besar masih dicukupi oleh kualitas protein whey yang tinggi dari ASI Bunda. Kekurangan sekitar 30% sisanya sangat mudah ditambal dengan porsi MPASI teratur.",
+                tip: "🥚 Solusi Terbaik: Masukkan variasi protein hewani seperti ikan salmon hancur, udang lembut, telur, atau produk olahan susu murni yang sesuai umur."
+            }
+        };
+
+        // Switch Nutrient Tabs
+        function switchNutrient(key) {
+            // Update active button styles
+            const tabs = document.querySelectorAll('.nutrient-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-rose-500', 'text-white');
+                tab.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-amber-100');
+            });
+
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-amber-100');
+            activeBtn.classList.add('bg-rose-500', 'text-white');
+
+            // Apply animated values to progress bars
+            const data = nutrientData[key];
+            document.getElementById('nut-title').textContent = data.title;
+            document.getElementById('nut-subtitle').textContent = data.subtitle;
+            document.getElementById('asi-pct').textContent = data.asiPct;
+            document.getElementById('mpasi-pct').textContent = data.mpasiPct;
+            document.getElementById('nut-desc').textContent = data.desc;
+            document.getElementById('nut-source-tip').innerHTML = data.tip;
+
+            document.getElementById('bar-asi').style.width = `${data.asiVal}%`;
+            document.getElementById('bar-mpasi').style.width = `${data.mpasiVal}%`;
+        }
+
+        // Checklist logic
+        function toggleCheck(id) {
+            const chk = document.getElementById(id);
+            chk.checked = !chk.checked;
+
+            const allChecked = ['chk1', 'chk2', 'chk3', 'chk4'].every(item => document.getElementById(item).checked);
+            const resultBox = document.getElementById('check-result');
+            if (allChecked) {
+                resultBox.classList.remove('hidden');
+            } else {
+                resultBox.classList.add('hidden');
+            }
+        }
+
+        // Plate Builder Logic
+        let selectedFoods = [];
+        const foodValues = {
+            hati: { label: "🍗 Hati Ayam", iron: 80, zinc: 40, feedback: "Wah, pilihan cerdas! Hati ayam sangat tinggi zat besi, mengisi hampir seluruh kekurangan besi bayi!" },
+            daging: { label: "🥩 Daging Sapi", iron: 60, zinc: 75, feedback: "Daging merah mengandung zat besi heme yang paling gampang diserap pencernaan mungilnya." },
+            ikan: { label: "🐟 Ikan Bergizi", iron: 45, zinc: 50, feedback: "Salmon, Gindara, Patin, dan Gabus mengandung asam lemak esensial Omega-3 (DHA/EPA) yang menunjang perkembangan saraf otak and protein pembentuk otot yang baik." },
+            telur: { label: "🥚 Kuning Telur", iron: 40, zinc: 30, feedback: "Kuning telur padat gizi mikro serta kaya akan kolin penting demi kehebatan otaknya." },
+            tempe: { label: "🧆 Tempe Lembut", iron: 25, zinc: 25, feedback: "Hebat! Tempe lumat adalah sumber protein dan zat besi nabati lokal yang murah, kaya serat, serta ramah pencernaan si Kecil." },
+            tahu: { label: "🧈 Tahu Sutera", iron: 20, zinc: 20, feedback: "Pilihan bagus! Tahu sutera bertekstur sangat lembut, kaya kalsium, dan protein nabati halus yang mudah dicerna usus bayi." },
+            bayam: { label: "🥬 Bayam Halus", iron: 15, zinc: 10, feedback: "Bayam menyumbang serat dan vitamin yang segar, namun pastikan tetap dipadu protein hewani ya." }
+        };
+
+        function toggleFood(key) {
+            const index = selectedFoods.indexOf(key);
+            const btn = document.getElementById(`food-${key}`);
+            
+            if (index > -1) {
+                // Remove item
+                selectedFoods.splice(index, 1);
+                btn.classList.remove('border-rose-400', 'bg-rose-50/50');
+                btn.classList.add('border-slate-200', 'bg-white');
+            } else {
+                // Add item
+                selectedFoods.push(key);
+                btn.classList.remove('border-slate-200', 'bg-white');
+                btn.classList.add('border-rose-400', 'bg-rose-50/50');
+            }
+
+            updateBowl();
+        }
+
+        function updateBowl() {
+            const bowl = document.getElementById('selected-bowl');
+            const feedbackText = document.getElementById('plate-feedback');
+            
+            if (selectedFoods.length === 0) {
+                bowl.innerHTML = `<span class="text-xs text-slate-400">Mangkuk masih kosong, ayo klik bahan makanan di samping!</span>`;
+                document.getElementById('plate-iron').style.width = '0%';
+                document.getElementById('plate-zinc').style.width = '0%';
+                document.getElementById('plate-iron-val').textContent = '0%';
+                document.getElementById('plate-zinc-val').textContent = '0%';
+                feedbackText.textContent = "Pilihlah protein hewani berkualitas tinggi sejak hari pertama untuk membantu perkembangan sel otak bayi dengan sangat optimal!";
+                return;
+            }
+
+            // Calculate total values
+            let totalIron = 0;
+            let totalZinc = 0;
+            let listHtml = [];
+
+            selectedFoods.forEach(food => {
+                totalIron += foodValues[food].iron;
+                totalZinc += foodValues[food].zinc;
+                listHtml.push(`<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-1 rounded-lg border border-rose-200">${foodValues[food].label}</span>`);
+            });
+
+            // Limit at 100% maximum
+            totalIron = Math.min(totalIron, 100);
+            totalZinc = Math.min(totalZinc, 100);
+
+            bowl.innerHTML = `<div class="flex flex-wrap gap-2.5 justify-center">${listHtml.join('')}</div>`;
+            document.getElementById('plate-iron').style.width = `${totalIron}%`;
+            document.getElementById('plate-zinc').style.width = `${totalZinc}%`;
+            document.getElementById('plate-iron-val').textContent = `${totalIron}%`;
+            document.getElementById('plate-zinc-val').textContent = `${totalZinc}%`;
+
+            // Display feedback of the last selected food
+            const lastFood = selectedFoods[selectedFoods.length - 1];
+            feedbackText.textContent = foodValues[lastFood].feedback;
+        }
+
+        // Accordion functionality
+        function toggleAccordion(id) {
+            const content = document.getElementById(`acc-content-${id}`);
+            const icon = document.getElementById(`acc-icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.textContent = '−';
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '+';
+                icon.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
